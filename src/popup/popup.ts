@@ -1,3 +1,4 @@
+import { buildTextFromDraft, takeDraft } from '../lib/draft';
 import { send } from '../lib/messages';
 import { buildInitialText, countGraphemes, MAX_GRAPHEMES } from '../lib/text';
 
@@ -33,6 +34,15 @@ function updateCounter() {
   submit.disabled = n === 0 || n > MAX_GRAPHEMES;
 }
 
+// 右クリックメニューからの下書きがあればそれを使い、なければ表示中のタブから本文を作る
+async function initialText(): Promise<string> {
+  const draft = await takeDraft();
+  if (draft) return buildTextFromDraft(draft);
+  // 前提：tabs 権限なしでも、ポップアップを開いた時点で activeTab により title/url を読める
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  return tab?.url ? buildInitialText(tab.title ?? '', tab.url) : '';
+}
+
 async function init() {
   const status = await send({ type: 'GET_SESSION_STATUS' });
   if (!status.loggedIn) {
@@ -41,10 +51,7 @@ async function init() {
   }
   account.textContent = `@${status.handle}`;
 
-  // 表示中のタブのタイトルとURLを本文の初期値にする
-  // 前提：tabs 権限なしでも、ポップアップを開いた時点で activeTab により title/url を読める
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  textarea.value = tab?.url ? buildInitialText(tab.title ?? '', tab.url) : '';
+  textarea.value = await initialText();
 
   form.hidden = false;
   updateCounter();

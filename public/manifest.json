@@ -13,7 +13,7 @@
     "type": "module"
   },
   "options_page": "options/options.html",
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage", "activeTab", "contextMenus"],
   "host_permissions": [
     "https://bsky.social/*",
     "https://*.host.bsky.network/*"
