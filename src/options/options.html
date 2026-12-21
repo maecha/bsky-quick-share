@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bluesky Quick Share の設定</title>
+    <link rel="stylesheet" href="../lib/base.css" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>🦋 Bluesky Quick Share の設定</h1>
+
+      <!-- ログイン済みの表示 -->
+      <section id="logged-in" hidden>
+        <h2>アカウント</h2>
+        <p><strong id="handle"></strong> でログインしています。</p>
+        <p class="muted small">サーバー：<span id="current-service"></span></p>
+        <button id="logout" class="secondary">ログアウト</button>
+      </section>
+
+      <!-- ログインフォーム -->
+      <form id="login-form" hidden>
+        <h2>ログイン</h2>
+        <label>
+          ハンドル名またはメールアドレス
+          <input id="identifier" autocomplete="username" placeholder="example.bsky.social" required />
+        </label>
+        <label>
+          アプリパスワード（App Password）
+          <input id="password" type="password" autocomplete="current-password" placeholder="xxxx-xxxx-xxxx-xxxx" required />
+        </label>
+        <p class="muted small">
+          普段のパスワードではなく、Bluesky の「設定 → プライバシーとセキュリティ → アプリパスワード」で発行したものを使ってください。
+          パスワードは保存されず、ログイン後のトークンだけがこのブラウザ内に保存されます。
+          <a href="https://bsky.app/settings/app-passwords" target="_blank" rel="noopener">アプリパスワードを発行する</a>
+        </p>
+        <details>
+          <summary class="muted small">詳細設定</summary>
+          <label>
+            ログイン先サーバー
+            <input id="service" type="url" required />
+          </label>
+          <p class="muted small">bsky.social で作ったアカウントなら変更不要です。</p>
+        </details>
+        <div class="row">
+          <span id="status" role="status"></span>
+          <button type="submit" id="login" class="primary">ログイン</button>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

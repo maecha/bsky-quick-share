@@ -1,0 +1,20 @@
+{
+  "name": "bsky-quick-share",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atproto/api": "^0.34.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}
