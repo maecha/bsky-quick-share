@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blueskyでシェア</title>
+    <link rel="stylesheet" href="../lib/base.css" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong>🦋 Blueskyにシェア</strong>
+      <span id="account" class="muted"></span>
+    </header>
+
+    <!-- 未ログイン時の案内 -->
+    <section id="login-required" hidden>
+      <p>ログインしていません。</p>
+      <button id="open-options" class="primary">設定画面でログイン</button>
+    </section>
+
+    <!-- 投稿フォーム -->
+    <form id="compose" hidden>
+      <textarea id="text" rows="7" aria-label="投稿本文"></textarea>
+      <div class="meta">
+        <span id="status" role="status"></span>
+        <span id="counter" class="muted"></span>
+      </div>
+      <div class="actions">
+        <span class="muted hint">⌘/Ctrl + Enter で投稿</span>
+        <button type="button" id="cancel" class="secondary">閉じる</button>
+        <button type="submit" id="submit" class="primary">投稿</button>
+      </div>
+    </form>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

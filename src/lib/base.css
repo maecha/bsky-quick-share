@@ -1,0 +1,55 @@
+/* ポップアップと設定画面で共通の見た目。ライト／ダークの両方に対応する */
+:root {
+  --accent: #1185fe;
+  --accent-hover: #0a6fd6;
+  --bg: #ffffff;
+  --surface: #f3f5f8;
+  --text: #0b0f14;
+  --muted: #66727f;
+  --border: #d4dbe2;
+  --danger: #e0245e;
+  --success: #17a34a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161e27;
+    --surface: #1e2936;
+    --text: #f1f3f5;
+    --muted: #8d9aa8;
+    --border: #2e3c4b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+a { color: var(--accent); }
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+button.primary { background: var(--accent); color: #fff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button.secondary { background: var(--surface); color: var(--text); }
+button:disabled { opacity: 0.5; cursor: default; }
+input, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+.success { color: var(--success); }
+[hidden] { display: none !important; }
