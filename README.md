@@ -29,6 +29,8 @@ npm run dev     # ファイルの変更を監視して再ビルドする
 | `public/manifest.json` | 拡張機能の定義 |
 | `src/background.ts` | Service Worker。画面からのメッセージを受け取り、Bluesky API を呼ぶ |
 | `src/lib/bsky.ts` | ログイン、トークンの保存と復元、投稿（`@atproto/api` のラッパー） |
+| `src/lib/draft.ts` | 右クリックメニューから投稿画面へ渡す下書き、引用の切り詰め |
+| `src/lib/linkCard.ts` | リンクカードの取得（cardyb.bsky.app）、サムネイル画像の縮小 |
 | `src/lib/messages.ts` | 画面と Service Worker の間のメッセージの型 |
 | `src/lib/text.ts` | 文字数カウント、本文の初期値、投稿URLへの変換 |
 | `src/popup/` | 投稿画面 |

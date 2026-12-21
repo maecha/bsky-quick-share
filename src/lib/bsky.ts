@@ -1,6 +1,7 @@
 import { AtpAgent, RichText, type AtpSessionData } from '@atproto/api';
 import type { PostResult, SessionStatus } from './messages';
 import { DEFAULT_SERVICE } from './constants';
+import { prepareThumb, type LinkCard } from './linkCard';
 import { countGraphemes, MAX_GRAPHEMES, toWebUrl } from './text';
 
 type Stored = { service?: string; session?: AtpSessionData };
@@ -67,7 +68,27 @@ export async function logout(): Promise<SessionStatus> {
   return getStatus();
 }
 
-export async function post(text: string): Promise<PostResult> {
+// リンクカードの埋め込み（embed）を作る。サムネイルのアップロードに失敗しても、画像なしのカードで投稿する
+async function buildExternalEmbed(agent: AtpAgent, card: LinkCard) {
+  let thumb;
+  if (card.image) {
+    try {
+      const blob = await prepareThumb(card.image);
+      if (blob) {
+        const res = await agent.uploadBlob(blob, { encoding: blob.type });
+        thumb = res.data.blob;
+      }
+    } catch (e) {
+      console.warn('サムネイル画像を添付できませんでした', e);
+    }
+  }
+  return {
+    $type: 'app.bsky.embed.external',
+    external: { uri: card.uri, title: card.title, description: card.description, thumb },
+  };
+}
+
+export async function post(text: string, card?: LinkCard): Promise<PostResult> {
   const trimmed = text.trim();
   if (!trimmed) throw new Error('本文が空です');
   if (countGraphemes(trimmed) > MAX_GRAPHEMES) throw new Error(`本文が${MAX_GRAPHEMES}文字を超えています`);
@@ -80,6 +101,7 @@ export async function post(text: string): Promise<PostResult> {
   const res = await agent.post({
     text: rt.text,
     facets: rt.facets,
+    embed: card ? await buildExternalEmbed(agent, card) : undefined,
     // 投稿の言語。フィードの言語フィルタで使われる
     langs: [navigator.language.split('-')[0]],
     createdAt: new Date().toISOString(),

@@ -1,5 +1,6 @@
 import { getStatus, login, logout, post } from './lib/bsky';
 import { saveDraft, type Draft } from './lib/draft';
+import { fetchLinkCard } from './lib/linkCard';
 import type { Request, Response } from './lib/messages';
 
 // 画面からのリクエストを受け取り、Bluesky API の処理に振り分ける
@@ -11,8 +12,10 @@ async function handle(req: Request): Promise<unknown> {
       return login(req.service, req.identifier, req.password);
     case 'LOGOUT':
       return logout();
+    case 'FETCH_LINK_CARD':
+      return fetchLinkCard(req.url);
     case 'POST_SHARE':
-      return post(req.text);
+      return post(req.text, req.card);
   }
 }
 

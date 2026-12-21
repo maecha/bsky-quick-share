@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bluesky Quick Share",
   "description": "閲覧中のページを Bluesky に手軽にシェアする",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "minimum_chrome_version": "116",
   "action": {
     "default_popup": "popup/popup.html",
@@ -13,14 +13,21 @@
     "type": "module"
   },
   "options_page": "options/options.html",
-  "permissions": ["storage", "activeTab", "contextMenus"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
   "host_permissions": [
     "https://bsky.social/*",
-    "https://*.host.bsky.network/*"
+    "https://*.host.bsky.network/*",
+    "https://cardyb.bsky.app/*"
   ],
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Alt+Shift+B" },
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
       "description": "シェア画面を開く"
     }
   }

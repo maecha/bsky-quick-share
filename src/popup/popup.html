@@ -25,6 +25,17 @@
         <span id="status" role="status"></span>
         <span id="counter" class="muted"></span>
       </div>
+      <!-- リンクカードのプレビュー。本文の最初のURLに合わせて自動で切り替わる -->
+      <div id="card-loading" class="muted card-loading" hidden>リンクカードを取得中…</div>
+      <div id="card" class="card" hidden>
+        <img id="card-image" alt="" hidden />
+        <div class="card-body">
+          <div id="card-domain" class="muted card-domain"></div>
+          <div id="card-title" class="card-title"></div>
+          <div id="card-desc" class="muted card-desc"></div>
+        </div>
+        <button type="button" id="card-remove" class="card-remove" aria-label="リンクカードを外す" title="リンクカードを外す">×</button>
+      </div>
       <div class="actions">
         <span class="muted hint">⌘/Ctrl + Enter で投稿</span>
         <button type="button" id="cancel" class="secondary">閉じる</button>
