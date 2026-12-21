@@ -140,6 +140,22 @@ async function init() {
   textarea.setSelectionRange(0, 0);
 }
 
+// 投稿後にフォームを空に戻す。本文が空なので、投稿ボタンは押せない状態になる
+function resetForm() {
+  textarea.value = '';
+  textarea.disabled = false;
+  window.clearTimeout(debounceTimer);
+  cardSeq++; // 取得中のカードがあっても、その結果を表示しない
+  cardUrl = null;
+  card = null;
+  dismissedUrl = null;
+  fillTitleForUrl = null;
+  cardLoading.hidden = true;
+  renderCard();
+  updateCounter();
+  textarea.focus();
+}
+
 async function share() {
   if (submit.disabled) return;
   submit.disabled = true;
@@ -150,8 +166,8 @@ async function share() {
     refreshCard();
     await cardRequest;
     const { webUrl } = await send({ type: 'POST_SHARE', text: textarea.value, card: card ?? undefined });
+    resetForm();
     setStatus('投稿しました ✓', 'success', { href: webUrl, label: '投稿を開く' });
-    $<HTMLButtonElement>('card-remove').hidden = true;
   } catch (e) {
     setStatus(e instanceof Error ? e.message : String(e), 'error');
     textarea.disabled = false;
