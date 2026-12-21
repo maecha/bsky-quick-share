@@ -2,6 +2,8 @@
 
 閲覧中のページを Bluesky に手軽にシェアする Chrome 拡張機能（Manifest V3）。
 
+<img src="docs/images/popup.png" alt="投稿画面（ポップアップ）。本文にページのタイトルとURLが入り、その下にリンクカードのプレビューが表示されている" width="420">
+
 ## 機能
 
 - ツールバーのボタン（`Alt+Shift+B`）から、表示中のページのタイトルとURLを投稿
